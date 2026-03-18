@@ -374,8 +374,11 @@ export function QuestionsTab({ kit }: { kit: InterviewKit }) {
               {questions.map((q) => {
                 const isExpanded = expandedId === q.id;
                 return (
-                  <div
+                  <button
                     key={q.id}
+                    type="button"
+                    aria-expanded={isExpanded}
+                    aria-controls={`question-details-${q.id}`}
                     className="bg-zinc-900 border border-zinc-800 rounded-lg p-4 cursor-pointer transition-colors hover:border-zinc-700"
                     onClick={() => toggleExpand(q.id)}
                   >
@@ -387,7 +390,7 @@ export function QuestionsTab({ kit }: { kit: InterviewKit }) {
                     </div>
 
                     {isExpanded && (
-                      <div className="mt-3 pt-3 border-t border-zinc-800 space-y-2">
+                      <div id={`question-details-${q.id}`} className="mt-3 pt-3 border-t border-zinc-800 space-y-2 text-left">
                         {(q.rationale || q.contextNotes) && (
                           <p className="text-xs text-zinc-500 leading-relaxed">{q.rationale ?? q.contextNotes}</p>
                         )}
@@ -420,7 +423,7 @@ export function QuestionsTab({ kit }: { kit: InterviewKit }) {
                         )}
                       </div>
                     )}
-                  </div>
+                  </button>
                 );
               })}
             </div>

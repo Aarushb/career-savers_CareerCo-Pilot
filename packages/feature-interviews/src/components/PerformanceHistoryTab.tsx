@@ -39,6 +39,23 @@ export function PerformanceHistoryTab({ kit }: { kit: InterviewKit }) {
       {/* ── Line chart: Score over sessions ──────────────────── */}
       <div>
         <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-4">Score Over Sessions</h3>
+        <table className="sr-only">
+          <caption>Mock interview session scores</caption>
+          <thead>
+            <tr>
+              <th>Session</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            {chartData.map((entry) => (
+              <tr key={entry.session}>
+                <td>{entry.session}</td>
+                <td>{entry.score}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
         <div className="h-48 bg-zinc-900 border border-zinc-800 rounded-xl p-4">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={chartData}>
@@ -58,6 +75,23 @@ export function PerformanceHistoryTab({ kit }: { kit: InterviewKit }) {
       {/* ── Bar chart: Per-dimension averages ─────────────────── */}
       <div>
         <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-4">Average by Dimension</h3>
+        <table className="sr-only">
+          <caption>Average scores by interview dimension</caption>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Average score</th>
+            </tr>
+          </thead>
+          <tbody>
+            {dimensionData.map((entry) => (
+              <tr key={entry.dimension}>
+                <td>{entry.dimension}</td>
+                <td>{entry.average}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
         <div className="h-48 bg-zinc-900 border border-zinc-800 rounded-xl p-4">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={dimensionData}>
