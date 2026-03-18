@@ -18,7 +18,7 @@ export function EmptyState({ icon, title, description, action, className }: Empt
       )}
     >
       <div className="w-full max-w-md rounded-xl border border-zinc-700 bg-zinc-800/40 px-6 py-8 text-center">
-        <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-700/70 text-zinc-300">
+        <div aria-hidden="true" className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-700/70 text-zinc-300">
           {icon}
         </div>
         <h3 className="text-sm font-semibold text-zinc-100">{title}</h3>
