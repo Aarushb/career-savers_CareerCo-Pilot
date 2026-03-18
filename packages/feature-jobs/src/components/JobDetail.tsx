@@ -50,12 +50,12 @@ export function JobDetail({ job, onPrepareResume, onPrepareApplication, onMarkIn
             <p className="text-sm text-zinc-400 mt-0.5">{job.company}</p>
             <div className="flex items-center gap-3 mt-2 text-xs text-zinc-500">
               <span className="flex items-center gap-1">
-                <MapPin className="w-3 h-3" />
+                <MapPin aria-hidden="true" className="w-3 h-3" />
                 {job.location}
               </span>
               {job.remote && (
                 <span className="flex items-center gap-1">
-                  <Wifi className="w-3 h-3" />
+                  <Wifi aria-hidden="true" className="w-3 h-3" />
                   Remote OK
                 </span>
               )}
@@ -67,18 +67,20 @@ export function JobDetail({ job, onPrepareResume, onPrepareApplication, onMarkIn
         {/* Action Buttons */}
         <div className="flex items-center gap-2 mt-4">
           <button
+            type="button"
             onClick={() => onPrepareResume(job.id)}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium transition-colors"
           >
-            <FileText className="w-3.5 h-3.5" />
+            <FileText aria-hidden="true" className="w-3.5 h-3.5" />
             Prepare Resume
           </button>
           <button
+            type="button"
             onClick={() => onPrepareApplication(job.id)}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-zinc-700 hover:bg-zinc-600 text-zinc-100 text-xs font-medium transition-colors"
             title="AI-assisted, user-controlled two-step flow with explicit final confirmation"
           >
-            <Send className="w-3.5 h-3.5" />
+            <Send aria-hidden="true" className="w-3.5 h-3.5" />
             AI Assisted Apply
           </button>
           <a
@@ -92,14 +94,15 @@ export function JobDetail({ job, onPrepareResume, onPrepareApplication, onMarkIn
             }`}
             title="Open original job posting"
           >
-            <ExternalLink className="w-3.5 h-3.5" />
+            <ExternalLink aria-hidden="true" className="w-3.5 h-3.5" />
             Open Job Page
           </a>
           <button
+            type="button"
             onClick={() => onMarkInterested(job.id)}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-medium transition-colors"
           >
-            <Star className="w-3.5 h-3.5" />
+            <Star aria-hidden="true" className="w-3.5 h-3.5" />
             Mark Interested
           </button>
         </div>
@@ -115,9 +118,9 @@ export function JobDetail({ job, onPrepareResume, onPrepareApplication, onMarkIn
             {requiredSkills.map((skill) => (
               <div key={skill.name} className="flex items-center gap-2">
                 {skill.userHas ? (
-                  <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0" />
+                  <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-green-500 shrink-0" />
                 ) : (
-                  <XCircle className="w-4 h-4 text-red-500/70 shrink-0" />
+                  <XCircle aria-hidden="true" className="w-4 h-4 text-red-500/70 shrink-0" />
                 )}
                 <span className={`text-sm ${skill.userHas ? 'text-zinc-200' : 'text-zinc-500'}`}>
                   {skill.name}

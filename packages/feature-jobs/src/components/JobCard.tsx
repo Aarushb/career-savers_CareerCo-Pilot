@@ -31,11 +31,11 @@ export function JobCard({ job, isSelected, isChecked, onClick, onToggleChecked }
           />
         </div>
 
-        <button onClick={onClick} className="min-w-0 flex-1 px-2 py-3 text-left">
+        <button type="button" onClick={onClick} className="min-w-0 flex-1 px-2 py-3 text-left">
           <div className="mb-1 flex items-start justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2">
               <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-zinc-700">
-                <Building2 className="h-3.5 w-3.5 text-zinc-400" />
+                <Building2 aria-hidden="true" className="h-3.5 w-3.5 text-zinc-400" />
               </div>
               <span className="truncate text-xs text-zinc-400">{job.company}</span>
             </div>
