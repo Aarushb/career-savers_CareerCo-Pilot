@@ -1,3 +1,4 @@
+import { useEffect, useId, useRef } from 'react';
 import type { ApplicationDraft } from '@career-copilot/core';
 import { StatusPill, MatchBadge } from '@career-copilot/ui';
 import { X } from 'lucide-react';
@@ -6,7 +7,7 @@ interface ApplicationDetailModalProps {
   draft: ApplicationDraft;
   onEdit: (draftId: string) => void;
   onSubmitApplication: (draftId: string) => void;
-  onMarkInterview: (draftId: string) => void;
+  onMarkInterview: (draftId: string) => void | Promise<void>;
   onClose: () => void;
 }
 
@@ -17,26 +18,84 @@ export function ApplicationDetailModal({
   onMarkInterview,
   onClose,
 }: ApplicationDetailModalProps) {
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const titleId = useId();
+  const descriptionId = useId();
+
+  useEffect(() => {
+    const previousFocusedElement = document.activeElement as HTMLElement | null;
+    closeButtonRef.current?.focus();
+
+    const trapFocus = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      const dialogElement = dialogRef.current;
+      if (!dialogElement) return;
+
+      const focusableElements = dialogElement.querySelectorAll<HTMLElement>(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+
+      if (focusableElements.length === 0) return;
+
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+      const activeElement = document.activeElement;
+
+      if (event.shiftKey && activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
+      }
+    };
+
+    document.addEventListener('keydown', trapFocus);
+
+    return () => {
+      document.removeEventListener('keydown', trapFocus);
+      previousFocusedElement?.focus();
+    };
+  }, [onClose]);
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="relative bg-zinc-900 border border-zinc-800 rounded-xl w-full max-w-lg max-h-[80vh] overflow-y-auto shadow-2xl">
+      <div className="absolute inset-0 bg-black/60" onClick={onClose} role="presentation" aria-hidden="true" />
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        aria-describedby={descriptionId}
+        className="relative bg-zinc-900 border border-zinc-800 rounded-xl w-full max-w-lg max-h-[80vh] overflow-y-auto shadow-2xl"
+      >
         {/* Header */}
         <div className="flex items-start justify-between p-5 border-b border-zinc-800">
           <div>
-            <h2 className="text-base font-semibold text-zinc-100">{draft.jobTitle}</h2>
+            <h2 id={titleId} className="text-base font-semibold text-zinc-100">{draft.jobTitle}</h2>
             <p className="text-sm text-zinc-400 mt-0.5">{draft.company}</p>
           </div>
           <button
+            ref={closeButtonRef}
+            type="button"
             onClick={onClose}
+            aria-label="Close application details"
             className="p-1 rounded-md text-zinc-500 hover:text-zinc-300 hover:bg-zinc-800 transition-colors"
           >
-            <X className="w-4 h-4" />
+            <X aria-hidden="true" className="w-4 h-4" />
           </button>
         </div>
 
         {/* Body */}
-        <div className="p-5 space-y-5">
+        <div id={descriptionId} className="p-5 space-y-5">
           {/* Status + Match */}
           <div className="flex items-center gap-3">
             <StatusPill status={draft.status} />
@@ -97,6 +156,7 @@ export function ApplicationDetailModal({
 
           <div className="flex items-center justify-end gap-2 pt-2 border-t border-zinc-800">
             <button
+              type="button"
               onClick={() => onEdit(draft.id)}
               className="px-3 py-1.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-medium transition-colors"
             >
@@ -104,6 +164,7 @@ export function ApplicationDetailModal({
             </button>
             {draft.status === 'approved' && (
               <button
+                type="button"
                 onClick={() => onSubmitApplication(draft.id)}
                 className="px-3 py-1.5 rounded-md bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium transition-colors"
               >
@@ -112,6 +173,7 @@ export function ApplicationDetailModal({
             )}
             {draft.status === 'submitted' && (
               <button
+                type="button"
                 onClick={() => onMarkInterview(draft.id)}
                 className="px-3 py-1.5 rounded-md bg-violet-600 hover:bg-violet-500 text-white text-xs font-medium transition-colors"
               >

@@ -31,6 +31,10 @@ export function ApplicationCard({ draft, onClick }: ApplicationCardProps) {
       style={style}
       {...listeners}
       {...attributes}
+      role="button"
+      tabIndex={0}
+      aria-label={`${draft.jobTitle} at ${draft.company}. Match score ${draft.matchScore}%.`}
+      aria-roledescription="Draggable application card"
       onPointerDownCapture={() => {
         hasDraggedRef.current = false;
       }}
@@ -43,10 +47,16 @@ export function ApplicationCard({ draft, onClick }: ApplicationCardProps) {
         hasDraggedRef.current = false;
         e.stopPropagation();
       }}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onClick();
+        }
+      }}
     >
       <div className="flex items-center gap-2 mb-2">
         <div className="w-5 h-5 rounded bg-zinc-700 flex items-center justify-center shrink-0">
-          <Building2 className="w-3 h-3 text-zinc-400" />
+          <Building2 aria-hidden="true" className="w-3 h-3 text-zinc-400" />
         </div>
         <span className="text-xs text-zinc-400 truncate">{draft.company}</span>
         <MatchBadge score={draft.matchScore} tier={draft.matchScore >= 80 ? 'high' : draft.matchScore >= 60 ? 'medium' : 'low'} className="ml-auto shrink-0" />

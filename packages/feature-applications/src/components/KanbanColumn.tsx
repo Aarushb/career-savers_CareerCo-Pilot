@@ -22,6 +22,7 @@ const columnColors: Record<string, string> = {
 export function KanbanColumn({ status, label, drafts, onCardClick }: KanbanColumnProps) {
   const { setNodeRef, isOver } = useDroppable({ id: status });
   const [animateCount, setAnimateCount] = useState(false);
+  const titleId = `kanban-column-${status}-title`;
 
   useEffect(() => {
     setAnimateCount(true);
@@ -32,6 +33,8 @@ export function KanbanColumn({ status, label, drafts, onCardClick }: KanbanColum
   return (
     <div
       ref={setNodeRef}
+      role="region"
+      aria-labelledby={titleId}
       className={cn(
         'flex flex-col min-w-[240px] w-full rounded-lg border bg-zinc-900/50',
         columnColors[status] ?? 'border-zinc-800',
@@ -40,8 +43,9 @@ export function KanbanColumn({ status, label, drafts, onCardClick }: KanbanColum
     >
       {/* Column Header */}
       <div className="px-3 py-2.5 border-b border-zinc-800 flex items-center justify-between">
-        <span className="text-xs font-semibold text-zinc-300 uppercase tracking-wider">{label}</span>
+        <span id={titleId} className="text-xs font-semibold text-zinc-300 uppercase tracking-wider">{label}</span>
         <span
+          aria-label={`${drafts.length} applications`}
           className={cn(
             'text-xs text-zinc-500 bg-zinc-800 rounded-full px-2 py-0.5 transition-transform duration-150',
             animateCount && 'scale-110'
@@ -52,13 +56,14 @@ export function KanbanColumn({ status, label, drafts, onCardClick }: KanbanColum
       </div>
 
       {/* Cards */}
-      <div className="flex-1 p-2 space-y-2 overflow-y-auto min-h-[100px]">
+      <div role="list" className="flex-1 p-2 space-y-2 overflow-y-auto min-h-[100px]">
         {drafts.map((draft) => (
-          <ApplicationCard
-            key={draft.id}
-            draft={draft}
-            onClick={() => onCardClick(draft)}
-          />
+          <div key={draft.id} role="listitem">
+            <ApplicationCard
+              draft={draft}
+              onClick={() => onCardClick(draft)}
+            />
+          </div>
         ))}
         {drafts.length === 0 && (
           <div className="flex items-center justify-center h-16 text-xs text-zinc-600/80">

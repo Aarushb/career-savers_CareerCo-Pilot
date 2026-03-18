@@ -16,6 +16,7 @@ const COLUMNS: { status: ApplicationStatus; label: string }[] = [
 export function ApplicationsPage() {
   const { drafts, isLoading, fetchDrafts, moveDraft } = useApplicationsStore();
   const [selectedDraft, setSelectedDraft] = useState<ApplicationDraft | null>(null);
+  const [liveMessage, setLiveMessage] = useState('');
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } })
@@ -32,6 +33,7 @@ export function ApplicationsPage() {
     const draft = drafts.find((d) => d.id === active.id);
     if (draft && draft.status !== newStatus) {
       moveDraft(String(active.id), newStatus);
+      setLiveMessage(`${draft.jobTitle} moved to ${newStatus}.`);
     }
   };
 
@@ -58,6 +60,9 @@ export function ApplicationsPage() {
 
   return (
     <div className="h-full flex flex-col">
+      <div aria-live="polite" aria-atomic="true" className="sr-only">
+        {liveMessage}
+      </div>
       <div className="px-6 pt-6 pb-4">
         <PageHeader
           title="Applications"
@@ -66,7 +71,7 @@ export function ApplicationsPage() {
       </div>
 
       {isLoading ? (
-        <div className="flex items-center justify-center flex-1 text-sm text-zinc-500">Loading…</div>
+        <div aria-live="polite" className="flex items-center justify-center flex-1 text-sm text-zinc-500">Loading…</div>
       ) : (
         <div className="flex-1 overflow-x-auto px-6 pb-6">
           <DndContext sensors={sensors} onDragEnd={handleDragEnd}>
