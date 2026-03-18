@@ -17,6 +17,12 @@ const trendConfig = {
   flat: { symbol: '→', color: 'text-zinc-500' },
 };
 
+const trendText: Record<NonNullable<MetricCardProps['trend']>, string> = {
+  up: 'Trend up',
+  down: 'Trend down',
+  flat: 'Trend flat',
+};
+
 export function MetricCard({ label, value, sub, icon, highlight, trend, className }: MetricCardProps) {
   return (
     <div className={cn(
@@ -33,13 +39,14 @@ export function MetricCard({ label, value, sub, icon, highlight, trend, classNam
             </p>
             {trend && (
               <span className={cn('text-sm font-semibold', trendConfig[trend].color)}>
-                {trendConfig[trend].symbol}
+                <span aria-hidden="true">{trendConfig[trend].symbol}</span>
+                <span className="sr-only">{trendText[trend]}</span>
               </span>
             )}
           </div>
           {sub && <p className="text-xs text-zinc-500 mt-1">{sub}</p>}
         </div>
-        {icon && <div className="text-zinc-600">{icon}</div>}
+        {icon && <div aria-hidden="true" className="text-zinc-600">{icon}</div>}
       </div>
     </div>
   );

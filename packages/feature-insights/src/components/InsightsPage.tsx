@@ -32,7 +32,7 @@ export function InsightsPage() {
 
   if (isLoading || !metrics) {
     return (
-      <div className="flex items-center justify-center h-full text-sm text-zinc-500">Loading…</div>
+      <div aria-live="polite" className="flex items-center justify-center h-full text-sm text-zinc-500">Loading…</div>
     );
   }
 
@@ -84,6 +84,23 @@ export function InsightsPage() {
           {/* Applications Over Time */}
           <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
             <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-4">Applications Over Time</h3>
+            <table className="sr-only">
+              <caption>Applications over time</caption>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Applications</th>
+                </tr>
+              </thead>
+              <tbody>
+                {metrics.applicationsOverTime.map((entry) => (
+                  <tr key={entry.date}>
+                    <td>{formatDateShort(entry.date)}</td>
+                    <td>{entry.count}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
             <div className="h-48">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={metrics.applicationsOverTime}>
@@ -109,6 +126,23 @@ export function InsightsPage() {
           {/* Interview Rate Over Time */}
           <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
             <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-4">Interview Rate (%)</h3>
+            <table className="sr-only">
+              <caption>Interview rate over time</caption>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Interview rate</th>
+                </tr>
+              </thead>
+              <tbody>
+                {metrics.interviewRateOverTime.map((entry) => (
+                  <tr key={entry.date}>
+                    <td>{formatDateShort(entry.date)}</td>
+                    <td>{entry.rate}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
             <div className="h-48">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={metrics.interviewRateOverTime}>
@@ -135,6 +169,28 @@ export function InsightsPage() {
           {/* Match Distribution */}
           <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
             <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-4">Match Score Distribution</h3>
+            <table className="sr-only">
+              <caption>Match score distribution</caption>
+              <thead>
+                <tr>
+                  <th>Tier</th>
+                  <th>Applications</th>
+                  <th>Percentage</th>
+                </tr>
+              </thead>
+              <tbody>
+                {metrics.matchDistribution.map((entry) => {
+                  const pct = totalPieCount > 0 ? Math.round((entry.count / totalPieCount) * 100) : 0;
+                  return (
+                    <tr key={entry.tier}>
+                      <td>{entry.tier}</td>
+                      <td>{entry.count}</td>
+                      <td>{pct}%</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
             <div className="h-48">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
